@@ -32,17 +32,18 @@ amrfinder -n {your_filtered_assembly.fasta} -o {your_output.tsv} --name {assembl
 # --plus enables extra gene categories (stress, virulence, biocides).
 ```
 
-### Plasmid Replicon Screening (Abricate)
+### Plasmid Replicon Screening (Abricate) 
+Now we will screen plasmid replicon of polised, filtered assembly using Plasmidfinder database
 ABRicate could be used for mass screening of contigs for antimicrobial resistance or virulence genes. 
 It comes bundled with multiple databases: NCBI, CARD, ARG-ANNOT, Resfinder, MEGARES, EcOH, PlasmidFinder, Ecoli_VF and VFDB, VICTORS, BacMet.
 If you want to screen AMR genes against CARD or Resfinder database, you could also use ABRicate
-Now we will screen plasmid replicon of polised, filtered assembly
+
 
 ```bash
 mamba activate abricate #activate the environment, change the environment name if yours is different
 abricate {your_filtered_assembly.fasta} --db {database_name} -t {threads} > {your_output.tab)
 
-#e.g. --db ncbi
+#e.g. --db plasmidfinder
 #database.name could be ncbi/card/resfinder (for screening of AMR genes) or plasmidfinder (for screening of replicon)
 ```
 DONEEEEEEEEEEEEEEEEEEEEEEEE. easy peasy
