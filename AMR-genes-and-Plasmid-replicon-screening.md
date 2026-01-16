@@ -39,6 +39,7 @@ If you want to screen AMR genes against CARD or Resfinder database, you could al
 Now we will screen plasmid replicon of polised, filtered assembly
 
 ```bash
+mamba activate abricate #activate the environment, change the environment name if yours is different
 abricate {your_filtered_assembly.fasta} --db {database_name} -t {threads} > {your_output.tab)
 
 #e.g. --db ncbi
