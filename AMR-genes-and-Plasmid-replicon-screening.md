@@ -49,8 +49,7 @@ I noted it here for anyone who may want to return later, try to perform and comp
 In general, read-based AMR screening offers higher detection sensitivity and avoids the computational cost of assembly, but it can suffer from lower taxonomic resolution and provides limited or no information about the genomic context of detected AMR genes. 
 Assembly-based screening can reveal contig-level or genome-level context (e.g., which host genome or species an AMR gene belongs to), but it requires sufficient sequencing coverage. As a result, low-abundance AMR genes may be missed.
 
-### AMR Gene Screening (Abricate or KMA)
-**Option A — Using Abricate (Not recommended)**
+### **Option A — Using Abricate (Not recommended)**
 Abricate works on FASTA input, and the code implemented underneath Abricate could convert FASTQ to FASTA, so your input could be FASTQ.
 However, because Abricate relies on BLASTn for sequence alignment, it is not optimally designed for mapping large volumes of short reads (e.g., gigabases of metagenomic data) to a gene database. 
 In addition, Abricate was not originally intended for read-based metagenomic screening, but rather for identifying resistance genes in assembled contigs or complete genomes. Its performance and scalability for read-level analysis are limited (slowwwwwww) compared with tools developed for read mapping.
@@ -61,7 +60,7 @@ abricate {path_to_reads_WOH.fastq} --db {database_name} -t {threads} > {path_to_
 # --db card
 # database name could be listed by running abricate --list
 ```
-**Option B — Using KMA (recommended for metagenomic reads)**
+### **Option B — Using KMA (recommended for metagenomic reads)**
 Install KMA
 ```bash
 cd ~
