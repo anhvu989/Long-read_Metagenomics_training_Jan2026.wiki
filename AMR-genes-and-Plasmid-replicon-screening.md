@@ -9,8 +9,8 @@ Each strategy includes codes for **AMR gene detection** and **Plasmid replicon d
 ## 1. Create Working Environment
 Create separate environments for Abricate and AMRFinderPlus, putting the newest version of those two in the same env could cause conflicts in dependencies.
 ```bash
-    mamba create -n abricate -c conda-forge -c bioconda abricate=1.2.0 #environment name is abricate
-    mamba create -n amrfinder -c conda-forge -c bioconda ncbi-amrfinderplus=4.2.5 #environment name is amrfinder. you can change if you want
+    mamba create -n abricate -c conda-forge -c bioconda abricate=1.2.0 -y #environment name is abricate
+    mamba create -n amrfinder -c conda-forge -c bioconda ncbi-amrfinderplus=4.2.5 -y #environment name is amrfinder. you can change if you want
 ```
 
 Update the AMRFinderPlus database:
