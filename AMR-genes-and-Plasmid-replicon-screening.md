@@ -16,6 +16,7 @@ Create separate environments for Abricate and AMRFinderPlus, putting the newest 
 Update the AMRFinderPlus database:
 
 ``` bash
+    mamba activate amrfinder #activate the amrfinder environment
     amrfinder --update
 ```
 
