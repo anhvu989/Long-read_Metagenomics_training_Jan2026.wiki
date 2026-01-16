@@ -28,7 +28,7 @@ You can also screen genes on MAGs after binning.
 Run AMRFinderPlus on **polished, filtered assemblies** to detect AMR genes using NCBI's Pathogen Detection Reference Gene Catalog 
 
 ```bash
-amrfinder -n {path_to_your_filtered_assembly.fasta} -o {path_to_your_output.tsv} --name {assembly_name_or_sample_name} --threads {threads} --plus 
+amrfinder -n {your_filtered_assembly.fasta} -o {your_output.tsv} --name {assembly_name_or_sample_name} --threads {threads} --plus 
 # --plus enables extra gene categories (stress, virulence, biocides).
 ```
 
@@ -39,7 +39,7 @@ If you want to screen AMR genes against CARD or Resfinder database, you could al
 Now we will screen plasmid replicon of polised, filtered assembly
 
 ```bash
-abricate {path_to_your_filtered_assembly.fasta} --db {database_name} -t {threads} > {path_to_your_output.tab)
+abricate {your_filtered_assembly.fasta} --db {database_name} -t {threads} > {your_output.tab)
 
 #e.g. --db ncbi
 #database.name could be ncbi/card/resfinder (for screening of AMR genes) or plasmidfinder (for screening of replicon)
