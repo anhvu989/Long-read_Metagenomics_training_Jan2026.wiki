@@ -3,6 +3,7 @@ This wiki describes two complementary strategies to identify antimicrobial resis
 2. **Read-based screening**
 
 Each strategy includes codes for **AMR gene detection** and **Plasmid replicon detection**
+But for now we will only follow the Assembly-based screening
 
 ## 1. Create Working Environment
 Create separate environments for Abricate and AMRFinderPlus, putting the newest version of those two in the same env could cause conflicts in dependencies.
@@ -42,7 +43,7 @@ abricate {Reads_WOH.fastq} --db {database_name} -t {threads} > {path_to_your_out
 #e.g. --db ncbi
 #database.name could be ncbi/card/resfinder (for screening of AMR genes) or plasmidfinder (for screening of replicon)
 ```
-
+DONEEEEEEEEEEEEEEEEEEEEEEEE. easy peasy
 ## 3. Read-Based Screening
 This section is optional. 
 I noted it here for anyone who may want to return later, try to perform and compare results from both approaches. 
