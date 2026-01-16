@@ -3,7 +3,8 @@ This wiki describes two complementary strategies to identify antimicrobial resis
 2. **Read-based screening**
 
 Each strategy includes codes for **AMR gene detection** and **Plasmid replicon detection**
-But for now we will only follow the Assembly-based screening
+
+**But for now we will only follow the Assembly-based screening**
 
 ## 1. Create Working Environment
 Create separate environments for Abricate and AMRFinderPlus, putting the newest version of those two in the same env could cause conflicts in dependencies.
@@ -23,12 +24,12 @@ Assembly-based screening detects AMR genes and plasmid replicons from contigs or
 You can also screen genes on MAGs after binning.
 
 ### AMR Gene Screening (AMRFinderPlus)
-Run AMRFinderPlus on assemblies or MAGs to detect AMR genes using NCBI's Pathogen Detection Reference Gene Catalog 
+Run AMRFinderPlus on **polished, filtered assemblies** to detect AMR genes using NCBI's Pathogen Detection Reference Gene Catalog 
 
 ```bash
 #activate environment amrfinder, change the environment name if yours is different
 mamba activate amrfinder 
-amrfinder -n {path_to_your_input_assembly.fasta} -o {path_to_your_output.tsv} --name {assembly_name_or_sample_name} --threads {threads} --plus 
+amrfinder -n {path_to_your_filtered_assembly.fasta} -o {path_to_your_output.tsv} --name {assembly_name_or_sample_name} --threads {threads} --plus 
 # --plus enables extra gene categories (stress, virulence, biocides).
 ```
 
@@ -36,9 +37,10 @@ amrfinder -n {path_to_your_input_assembly.fasta} -o {path_to_your_output.tsv} --
 ABRicate could be used for mass screening of contigs for antimicrobial resistance or virulence genes. 
 It comes bundled with multiple databases: NCBI, CARD, ARG-ANNOT, Resfinder, MEGARES, EcOH, PlasmidFinder, Ecoli_VF and VFDB, VICTORS, BacMet.
 If you want to screen AMR genes against CARD or Resfinder database, you could also use ABRicate
+Now we will screen plasmid replicon of polised, filtered assembly
 
 ```bash
-abricate {Reads_WOH.fastq} --db {database_name} -t {threads} > {path_to_your_output.tab)
+abricate {path_to_your_filtered_assembly.fasta} --db {database_name} -t {threads} > {path_to_your_output.tab)
 
 #e.g. --db ncbi
 #database.name could be ncbi/card/resfinder (for screening of AMR genes) or plasmidfinder (for screening of replicon)
