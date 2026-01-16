@@ -16,7 +16,7 @@ Create separate environments for Abricate and AMRFinderPlus, putting the newest 
 Update the AMRFinderPlus database:
 
 ``` bash
-    mamba activate amrfinder #activate the amrfinder environment
+    mamba activate amrfinder #activate the amrfinder environment, change the environment name if yours is different
     amrfinder --update
 ```
 
@@ -28,8 +28,6 @@ You can also screen genes on MAGs after binning.
 Run AMRFinderPlus on **polished, filtered assemblies** to detect AMR genes using NCBI's Pathogen Detection Reference Gene Catalog 
 
 ```bash
-#activate environment amrfinder, change the environment name if yours is different
-mamba activate amrfinder 
 amrfinder -n {path_to_your_filtered_assembly.fasta} -o {path_to_your_output.tsv} --name {assembly_name_or_sample_name} --threads {threads} --plus 
 # --plus enables extra gene categories (stress, virulence, biocides).
 ```
