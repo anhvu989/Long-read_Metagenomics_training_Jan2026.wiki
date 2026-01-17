@@ -12,12 +12,27 @@ Create separate environments for Abricate and AMRFinderPlus, putting the newest 
     mamba create -n abricate -c conda-forge -c bioconda abricate=1.2.0 -y #environment name is abricate
     mamba create -n amrfinder -c conda-forge -c bioconda ncbi-amrfinderplus=4.2.5 -y #environment name is amrfinder. you can change if you want
 ```
+Or you can install the abricate lastest version in your environment of choice, just need to make sure it will not conflict with the existing packages.
 
+```bash
+   mamba install -c conda-forge -c bioconda abricate=1.2.0
+```
 Update the AMRFinderPlus database:
 
 ``` bash
     mamba activate amrfinder #activate the amrfinder environment, change the environment name if yours is different
-    amrfinder --update
+    amrfinder --update 
+```
+For more information about Abricate or AMRFinderplus, please visit the git hub of the packages
+For example, if you want to update databases that Abricate uses for screening, the command-line for doing it could be found on [Abricate github](https://github.com/tseemann/abricate?tab=readme-ov-file) 
+
+```bash
+Updating the databases
+# force download of latest version
+% abricate-get_db --db ncbi --force
+
+# re-use existing download and just regenerate the database
+% abricate-get_db --db ncbi
 ```
 
 ## 2. Assembly-Based Screening
