@@ -118,4 +118,8 @@ kma -index -i {Database_sequences.fa} -o {Database_name}
 kma -i {Reads_WOH_fastq} -bcNano -bc 0.7 -ef -sam -o {prefix_for_output} -t_db {path_to_databse_location} > {path_to_your_sam_output.sam}
 ```
 
-The output for AMR/replicon detection need to be processed in order to create the feature table. This could be done using a Python script or R script. Under the time limit, my code hasn't finished yet. I will share it later.
+The output for AMR/replicon detection need to be processed in order to create the feature table. This could be done using a Python script or R script. 
+
+# Reference for read-based mapping for detection of AMR genes
+Bloemen, B., Gand, M., Vanneste, K. et al. Development of a portable on-site applicable metagenomic data generation workflow for enhanced pathogen and antimicrobial resistance surveillance. Sci Rep 13, 19656 (2023). https://doi.org/10.1038/s41598-023-46771-z
+
